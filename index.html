@@ -1,0 +1,626 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>OPC Engineering Talent — Syntech Recruitment for Griffon Marine</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --red:#CC0000;--red-dim:rgba(204,0,0,0.06);--red-bdr:rgba(204,0,0,0.15);
+  --ink:#1A1A1A;--ink-2:#2E2E2E;--surface:#FAFAF8;--cream:#F4F1EB;
+  --card:#FFFFFF;--border:#E0DDD6;--border-dk:#C8C5BE;
+  --body:#5A5A5A;--muted:#888888;--dim:#AAAAAA;
+  --green:#16A34A;--green-bg:rgba(22,163,74,0.08);--green-bdr:rgba(22,163,74,0.2);
+  --blue:#1D4ED8;--blue-bg:rgba(29,78,216,0.07);--blue-bdr:rgba(29,78,216,0.2);
+}
+html{scroll-behavior:smooth}
+body{background:var(--surface);color:var(--ink);font-family:'DM Sans',sans-serif;font-size:15px;line-height:1.7;-webkit-font-smoothing:antialiased}
+.topbar{height:3px;background:var(--red)}
+nav{position:sticky;top:0;z-index:200;background:rgba(250,250,248,0.97);backdrop-filter:blur(12px);border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;padding:0 56px;height:64px}
+.wordmark{font-family:'Cormorant Garamond',serif;font-size:20px;font-weight:700;color:var(--ink)}
+.wordmark em{color:var(--red);font-style:normal}
+.nav-pipe{width:1px;height:22px;background:var(--border);margin:0 22px}
+.nav-sub{font-size:12px;color:var(--muted)}
+.nav-l{display:flex;align-items:center}
+.nav-r{display:flex;align-items:center;gap:12px}
+.npill{font-size:10px;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;padding:6px 14px;border-radius:2px}
+.npill.red{background:var(--red);color:#fff}
+.npill.ghost{border:1px solid var(--border-dk);color:var(--muted)}
+
+/* HERO */
+.hero{max-width:1100px;margin:0 auto;padding:72px 56px 64px;display:grid;grid-template-columns:1fr 300px;gap:72px;align-items:start}
+.eyebrow{font-size:10px;font-weight:600;letter-spacing:3px;text-transform:uppercase;color:var(--red);display:flex;align-items:center;gap:10px;margin-bottom:20px}
+.eyebrow::before{content:'';width:24px;height:2px;background:var(--red);display:block}
+h1{font-family:'Cormorant Garamond',serif;font-size:68px;font-weight:700;line-height:0.92;letter-spacing:-2px;color:var(--ink);margin-bottom:28px}
+h1 em{color:var(--red);font-style:italic;display:block}
+.hero-intro{font-size:16px;font-weight:300;color:var(--body);line-height:1.8;margin-bottom:20px}
+.hero-intro strong{color:var(--ink);font-weight:500}
+
+/* CREDENTIALS STRIP */
+.cred-strip{background:var(--ink);border-radius:3px;padding:20px 28px;margin-bottom:24px;display:flex;flex-direction:column;gap:10px}
+.cred-label{font-size:9px;font-weight:600;letter-spacing:2.5px;text-transform:uppercase;color:rgba(255,255,255,0.3);margin-bottom:2px}
+.cred-companies{display:flex;flex-wrap:wrap;gap:8px}
+.cred-co{font-size:12px;font-weight:500;padding:5px 12px;border-radius:2px;background:rgba(255,255,255,0.07);color:rgba(255,255,255,0.8);border:1px solid rgba(255,255,255,0.1)}
+
+.hero-callout{background:var(--cream);border-left:3px solid var(--red);padding:18px 22px;margin-bottom:24px;font-size:14px;color:var(--body);line-height:1.75}
+.hero-callout strong{color:var(--ink);font-weight:600}
+.hero-pills{display:flex;flex-wrap:wrap;gap:8px}
+.hp{font-size:11px;color:var(--muted);padding:6px 14px;border:1px solid var(--border);border-radius:2px;display:flex;align-items:center;gap:6px;background:var(--card)}
+.hp .dot{width:5px;height:5px;border-radius:50%;background:var(--red);flex-shrink:0}
+
+/* CONTACT CARD */
+.ccard{background:var(--card);border:1px solid var(--border);border-top:3px solid var(--ink);border-radius:3px;position:sticky;top:76px;box-shadow:0 2px 12px rgba(0,0,0,0.06)}
+.ccard-head{padding:20px 22px 16px;border-bottom:1px solid var(--border)}
+.ccard-lbl{font-size:9px;font-weight:600;letter-spacing:2.5px;text-transform:uppercase;color:var(--red);margin-bottom:12px}
+.ccard-name{font-family:'Cormorant Garamond',serif;font-size:28px;font-weight:700;color:var(--ink)}
+.ccard-co{font-size:12px;color:var(--muted);margin-top:2px}
+.crow{display:flex;align-items:center;gap:12px;padding:11px 22px;border-bottom:1px solid var(--border)}
+.crow:last-child{border-bottom:none}
+.crow-icon{width:28px;height:28px;border-radius:3px;background:var(--cream);display:flex;align-items:center;justify-content:center;font-size:12px;flex-shrink:0}
+.crow-lbl{font-size:9px;color:var(--dim);text-transform:uppercase;letter-spacing:1.5px}
+.crow-val{font-size:12px;color:var(--ink);font-weight:500;margin-top:1px;word-break:break-all}
+.ccard-foot{padding:16px 22px 20px}
+.cta{display:block;width:100%;padding:13px;text-align:center;font-size:11px;font-weight:600;letter-spacing:2px;text-transform:uppercase;border-radius:2px;text-decoration:none;transition:all 0.15s}
+.cta.primary{background:var(--ink);color:#fff}
+.cta.primary:hover{background:var(--red)}
+.cta.secondary{margin-top:8px;background:transparent;color:var(--muted);border:1px solid var(--border)}
+.ccard-note{margin-top:10px;font-size:10px;color:var(--dim);text-align:center;line-height:1.6}
+
+/* LAYOUT */
+.sw{max-width:1100px;margin:0 auto;padding:0 56px 56px}
+.sh{display:flex;align-items:baseline;justify-content:space-between;padding:22px 0 20px;border-top:1px solid var(--border);margin-bottom:24px}
+.sh h2{font-size:9px;font-weight:600;letter-spacing:3px;text-transform:uppercase;color:var(--dim)}
+.sh span{font-size:11px;color:var(--dim)}
+.rule{border:none;border-top:1px solid var(--border)}
+
+/* MARKET INTELLIGENCE */
+.intel-grid{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--border);margin-bottom:2px}
+.intel-cell{background:var(--surface);padding:28px 32px}
+.intel-num{font-family:'Cormorant Garamond',serif;font-size:14px;font-weight:700;color:var(--red);letter-spacing:1px;text-transform:uppercase;margin-bottom:10px}
+.intel-title{font-size:15px;font-weight:600;color:var(--ink);margin-bottom:8px}
+.intel-body{font-size:13px;color:var(--body);line-height:1.7}
+.intel-body strong{color:var(--ink);font-weight:600}
+
+/* CANDIDATE PROFILES */
+.profiles-intro{background:var(--ink);color:rgba(255,255,255,0.6);font-size:14px;line-height:1.8;padding:24px 28px;border-radius:3px;margin-bottom:20px}
+.profiles-intro strong{color:#fff;font-weight:500}
+
+.cand-card{background:var(--card);border:1px solid var(--border);border-radius:4px;overflow:hidden;margin-bottom:20px;box-shadow:0 1px 6px rgba(0,0,0,0.04)}
+.cand-header{background:var(--ink);padding:22px 28px;display:flex;align-items:flex-start;justify-content:space-between;gap:16px}
+.cand-meta{flex:1}
+.cand-ref{font-size:9px;font-weight:600;letter-spacing:2px;text-transform:uppercase;color:rgba(255,255,255,0.3);margin-bottom:6px}
+.cand-title{font-family:'Cormorant Garamond',serif;font-size:26px;font-weight:700;color:#fff;line-height:1.1;margin-bottom:4px}
+.cand-subtitle{font-size:12px;color:rgba(255,255,255,0.45)}
+.cand-badges{display:flex;flex-direction:column;align-items:flex-end;gap:6px;flex-shrink:0}
+.badge{font-size:9px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;padding:5px 12px;border-radius:2px}
+.badge.passive{background:rgba(255,255,255,0.06);color:rgba(255,255,255,0.45);border:1px solid rgba(255,255,255,0.1)}
+.badge.available{background:rgba(22,163,74,0.15);color:#4ade80;border:1px solid rgba(74,222,128,0.3)}
+.badge.ss{background:rgba(204,0,0,0.15);color:#f87171;border:1px solid rgba(204,0,0,0.3)}
+
+.cand-body{display:grid;grid-template-columns:1fr 1fr 1fr;border-bottom:1px solid var(--border)}
+.cand-col{padding:22px 24px}
+.cand-col+.cand-col{border-left:1px solid var(--border)}
+.cand-col-label{font-size:9px;font-weight:600;letter-spacing:2.5px;text-transform:uppercase;color:var(--dim);margin-bottom:14px}
+.cand-row{display:flex;justify-content:space-between;align-items:baseline;padding:8px 0;border-bottom:1px solid var(--border);font-size:13px}
+.cand-row:last-child{border-bottom:none;padding-bottom:0}
+.cand-row .label{color:var(--muted)}
+.cand-row .value{color:var(--ink);font-weight:500;text-align:right;max-width:55%}
+.cand-row .value.green{color:var(--green)}
+
+.skill-item{display:flex;align-items:center;justify-content:space-between;padding:8px 10px;background:var(--cream);border-radius:2px;font-size:12px;margin-bottom:5px}
+.skill-item:last-child{margin-bottom:0}
+.skill-name{color:var(--body);flex:1}
+.skill-badge{font-size:9px;font-weight:700;letter-spacing:1px;text-transform:uppercase;padding:3px 9px;border-radius:2px;flex-shrink:0}
+.skill-badge.expert{background:var(--green-bg);color:var(--green);border:1px solid var(--green-bdr)}
+.skill-badge.confirmed{background:var(--blue-bg);color:var(--blue);border:1px solid var(--blue-bdr)}
+.skill-badge.good{background:var(--cream);color:var(--muted);border:1px solid var(--border-dk)}
+
+.why-good{background:var(--cream);padding:18px 24px;display:flex;gap:14px;align-items:flex-start}
+.why-good-bar{width:3px;background:var(--red);border-radius:2px;flex-shrink:0;align-self:stretch}
+.why-good-label{font-size:9px;font-weight:600;letter-spacing:2px;text-transform:uppercase;color:var(--red);margin-bottom:5px}
+.why-good-text{font-size:13px;color:var(--body);line-height:1.65}
+.why-good-text strong{color:var(--ink);font-weight:600}
+
+/* WHY SYNTECH */
+.syntech-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:1px;background:var(--border)}
+.syntech-cell{background:var(--card);padding:28px 28px}
+.syntech-icon{font-size:24px;margin-bottom:14px}
+.syntech-title{font-size:15px;font-weight:600;color:var(--ink);margin-bottom:8px}
+.syntech-body{font-size:13px;color:var(--body);line-height:1.7}
+.syntech-body strong{color:var(--ink);font-weight:600}
+.syntech-highlight{display:inline-block;font-size:11px;font-weight:600;padding:4px 10px;border-radius:2px;margin-top:10px;background:var(--red-dim);color:var(--red);border:1px solid var(--red-bdr)}
+
+/* SS BLOCK */
+.ss-block{background:var(--ink);border-radius:3px;padding:32px 36px}
+.ss-logo{font-size:9px;font-weight:600;letter-spacing:3px;text-transform:uppercase;color:rgba(255,255,255,0.3);margin-bottom:12px}
+.ss-headline{font-family:'Cormorant Garamond',serif;font-size:32px;font-weight:700;color:#fff;line-height:1.1;margin-bottom:14px}
+.ss-headline em{color:var(--red);font-style:italic}
+.ss-body{font-size:14px;color:rgba(255,255,255,0.5);line-height:1.8;margin-bottom:20px}
+.ss-body strong{color:rgba(255,255,255,0.9);font-weight:500}
+.ss-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:rgba(255,255,255,0.08)}
+.ss-stat{background:rgba(255,255,255,0.04);padding:18px 20px}
+.ss-stat-n{font-family:'Cormorant Garamond',serif;font-size:40px;font-weight:700;color:#fff;line-height:1;margin-bottom:6px}
+.ss-stat-n em{color:var(--red);font-style:normal}
+.ss-stat-l{font-size:12px;color:rgba(255,255,255,0.4);line-height:1.5}
+.ss-stat-l strong{color:rgba(255,255,255,0.85);display:block;margin-bottom:2px}
+
+/* PROMISE */
+.promise-strip{background:var(--cream);border-radius:3px;padding:32px 36px;display:grid;grid-template-columns:1fr 1fr 1fr;gap:32px}
+.promise-item{}
+.promise-icon{font-size:22px;margin-bottom:10px}
+.promise-title{font-size:14px;font-weight:600;color:var(--ink);margin-bottom:6px}
+.promise-body{font-size:13px;color:var(--body);line-height:1.65}
+.promise-body strong{color:var(--ink);font-weight:600}
+
+/* FOOTER */
+.tags-row{display:flex;flex-wrap:wrap;gap:6px;padding:20px 0;border-top:1px solid var(--border)}
+.tag{font-size:10px;color:var(--dim);padding:5px 12px;border:1px solid var(--border);border-radius:20px;background:var(--card)}
+footer{border-top:2px solid var(--ink);max-width:1100px;margin:0 auto;padding:24px 56px;display:flex;align-items:center;justify-content:space-between}
+.foot-l{font-size:11px;color:var(--muted);line-height:1.7}
+.foot-l strong{color:var(--body)}
+.foot-r{font-family:'Cormorant Garamond',serif;font-size:16px;font-weight:700;color:var(--ink)}
+.foot-r em{color:var(--red);font-style:normal}
+
+@media(max-width:960px){
+  .hero{grid-template-columns:1fr;gap:36px;padding:40px 24px}
+  h1{font-size:50px}
+  .ccard{position:static}
+  nav,footer{padding:0 24px}
+  .sw{padding:0 24px 48px}
+  .intel-grid,.cand-body,.syntech-grid,.ss-stats,.promise-strip{grid-template-columns:1fr}
+  .cand-col+.cand-col{border-left:none;border-top:1px solid var(--border)}
+  footer{flex-direction:column;gap:10px;padding:20px 24px}
+}
+</style>
+</head>
+<body>
+
+<div class="topbar"></div>
+
+<nav>
+  <div class="nav-l">
+    <div class="wordmark">Syntech<em>.</em></div>
+    <div class="nav-pipe"></div>
+    <div class="nav-sub">Syntech for Griffon Marine — OPC Engineering Talent</div>
+  </div>
+  <div class="nav-r">
+    <span class="npill ghost">Portchester · 5 OPC Roles</span>
+    <span class="npill red">Embedded in Defence for 20 Years</span>
+  </div>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div>
+    <div class="eyebrow">Syntech Recruitment × Griffon Marine</div>
+    <h1>We know<br>this market.<br><em>Let us prove it.</em></h1>
+
+    <div class="cred-strip">
+      <div>
+        <div class="cred-label">Defence & Aerospace businesses Syntech has placed into</div>
+        <div class="cred-companies">
+          <span class="cred-co">Ultra Electronics</span>
+          <span class="cred-co">Martin Baker Aircraft</span>
+          <span class="cred-co">GKN Aerospace</span>
+          <span class="cred-co">BAE Systems Supply Chain</span>
+          <span class="cred-co">Avon Protection</span>
+          <span class="cred-co">Adsyst Automation</span>
+        </div>
+      </div>
+    </div>
+
+    <p class="hero-intro">
+      Syntech Recruitment has been embedded in defence, aerospace and specialist engineering for over 20 years. We understand the candidate profiles Griffon Marine need for their new OPC Department — because we have found exactly these people, for exactly these kinds of businesses, throughout our career.
+    </p>
+    <div class="hero-callout">
+      <strong>The honest case for Syntech:</strong> Production designers, production engineers, schedulers and engineering design managers with a defence or marine manufacturing background are passive. They are in work, performing well, and not visible anywhere in the active market. Finding them requires a direct, proactive approach driven by sector knowledge and sourcing capability — not a job advert. That is what Syntech brings to this brief.
+    </div>
+    <div class="hero-pills">
+      <span class="hp"><span class="dot"></span>Portchester, Hampshire</span>
+      <span class="hp"><span class="dot"></span>20+ years in defence & engineering</span>
+      <span class="hp"><span class="dot"></span>5 OPC roles</span>
+      <span class="hp"><span class="dot"></span>Completely contingent</span>
+      <span class="hp"><span class="dot"></span>Guaranteed replacement</span>
+    </div>
+  </div>
+
+  <aside class="ccard">
+    <div class="ccard-head">
+      <div class="ccard-lbl">Your direct contact</div>
+      <div class="ccard-name">Steve Brauner</div>
+      <div class="ccard-co">Director — Syntech Recruitment</div>
+    </div>
+    <div>
+      <div class="crow"><div class="crow-icon">✉</div><div><div class="crow-lbl">Email</div><div class="crow-val">stephen@syntechrecruitment.co.uk</div></div></div>
+      <div class="crow"><div class="crow-icon">📞</div><div><div class="crow-lbl">Phone</div><div class="crow-val">01276 405 870</div></div></div>
+      <div class="crow"><div class="crow-icon">🌐</div><div><div class="crow-lbl">Website</div><div class="crow-val">syntechrecruitment.co.uk</div></div></div>
+    </div>
+    <div class="ccard-foot">
+      <a href="mailto:stephen@syntechrecruitment.co.uk?subject=Griffon%20Marine%20OPC%20%E2%80%94%20Syntech" class="cta primary">Start the Conversation</a>
+      <div class="ccard-note">Completely contingent. Guaranteed replacement. Steve manages every brief personally.</div>
+    </div>
+  </aside>
+</div>
+
+<hr class="rule">
+
+<!-- MARKET INTELLIGENCE — NOT THE JOB DESCRIPTIONS -->
+<div class="sw">
+  <div class="sh"><h2>What Syntech Knows About This Talent Market</h2><span>Intelligence that shapes how we search</span></div>
+
+  <div class="intel-grid">
+    <div class="intel-cell">
+      <div class="intel-num">Electrical Production Designer</div>
+      <div class="intel-title">Why this profile is hard to find</div>
+      <div class="intel-body">Electrical production designers with genuine marine or defence manufacturing experience — not HVAC, not building services, not automotive — are a small pool concentrated on the Solent and in pockets around defence primes. <strong>The ones Griffon Marine need are in work.</strong> They won't respond to a job advert. They need to hear about this from someone they trust or through a direct, informed approach that demonstrates understanding of their background.</div>
+    </div>
+    <div class="intel-cell">
+      <div class="intel-num">Production Designer</div>
+      <div class="intel-title">Why the sector matters for this hire</div>
+      <div class="intel-body">A production designer from automotive or construction doesn't transfer cleanly into a complex marine vessel programme. Classification society standards, aluminium fabrication documentation, vessel outfitting drawing packs — <strong>this requires someone who has done it before.</strong> Syntech has placed into marine and defence manufacturing for 20 years. We know what this profile looks like before we see the first CV.</div>
+    </div>
+    <div class="intel-cell">
+      <div class="intel-num">Production Engineer</div>
+      <div class="intel-title">The lean + defence combination is rare</div>
+      <div class="intel-body">Griffon Marine's environment requires a Production Engineer who understands lean manufacturing principles in a low-volume, high-complexity, defence-grade setting. This is <strong>categorically different from high-volume automotive or FMCG lean</strong> — and the majority of production engineers with lean experience have exactly that background. Syntech identifies the right subset through SuperSearch's sector-calibrated search layer.</div>
+    </div>
+    <div class="intel-cell">
+      <div class="intel-num">Production Engineering Design Manager</div>
+      <div class="intel-title">This is a retained-calibre search</div>
+      <div class="intel-body">A senior leader capable of building and running an OPC function in a world-class defence marine manufacturer — technical depth, leadership capability, stakeholder management, programme governance — is a very small, almost entirely passive pool. <strong>These individuals are never on job boards.</strong> They require a direct, relationship-driven search with genuine sector credibility. This is the brief Syntech was built for.</div>
+    </div>
+    <div class="intel-cell">
+      <div class="intel-num">Scheduler</div>
+      <div class="intel-title">Multi-project marine scheduling is specialist</div>
+      <div class="intel-body">Scheduling across a live multi-vessel programme — managing inter-dependencies, resource conflicts, long-lead materials and customer milestones simultaneously — is a different discipline from single-project or high-volume scheduling. <strong>Schedulers with this specific marine or defence manufacturing background are actively recruited</strong> by Griffon Marine's competitors on the Solent. Speed and directness of approach is critical.</div>
+    </div>
+
+  </div>
+</div>
+
+<hr class="rule">
+
+<!-- CANDIDATE PROFILES -->
+<div class="sw">
+  <div class="sh"><h2>Candidate Profiles — What Syntech Can Find</h2><span>Sourced via SuperSearch · Anonymised · Full CVs on engagement</span></div>
+
+  <div class="profiles-intro">
+    Every profile below was identified through SuperSearch — proactively, without a job advert. <strong>None of these candidates are on any job board. None have applied to Griffon Marine.</strong> They are in work, performing well, and open to the right conversation from the right recruiter. This is the market Syntech operates in.
+  </div>
+
+  <!-- PROFILE 1 — ELECTRICAL PRODUCTION DESIGNER -->
+  <div class="cand-card">
+    <div class="cand-header">
+      <div class="cand-meta">
+        <div class="cand-ref">SYN-GML-01 · Electrical Production Designer</div>
+        <div class="cand-title">Electrical Production Designer</div>
+        <div class="cand-subtitle">11 years · Defence & Marine Manufacturing · MIL-SPEC · Solent region</div>
+      </div>
+      <div class="cand-badges">
+        <span class="badge passive">Passive — Not Looking</span>
+        <span class="badge ss">SuperSearch Sourced</span>
+      </div>
+    </div>
+    <div class="cand-body">
+      <div class="cand-col">
+        <div class="cand-col-label">Background</div>
+        <div class="cand-row"><span class="label">Experience</span><span class="value">11 years</span></div>
+        <div class="cand-row"><span class="label">Current employer</span><span class="value">Defence systems manufacturer</span></div>
+        <div class="cand-row"><span class="label">Sector</span><span class="value">Marine & Defence</span></div>
+        <div class="cand-row"><span class="label">Location</span><span class="value">Hampshire — Portchester commutable</span></div>
+        <div class="cand-row"><span class="label">Notice period</span><span class="value">1 month</span></div>
+        <div class="cand-row"><span class="label">Right to work</span><span class="value green">UK — no restrictions</span></div>
+      </div>
+      <div class="cand-col">
+        <div class="cand-col-label">Technical Competencies</div>
+        <div class="skill-item"><span class="skill-name">Electrical production drawing & documentation</span><span class="skill-badge expert">Expert</span></div>
+        <div class="skill-item"><span class="skill-name">Wiring harness & cable schedule design</span><span class="skill-badge expert">Expert</span></div>
+        <div class="skill-item"><span class="skill-name">MIL-SPEC & DEF STAN electrical standards</span><span class="skill-badge expert">Expert</span></div>
+        <div class="skill-item"><span class="skill-name">EPLAN · AutoCAD · SolidWorks Electrical</span><span class="skill-badge confirmed">Confirmed</span></div>
+        <div class="skill-item"><span class="skill-name">Marine vessel electrical systems</span><span class="skill-badge confirmed">Confirmed</span></div>
+        <div class="skill-item"><span class="skill-name">Production change control & ECR process</span><span class="skill-badge good">Competent</span></div>
+      </div>
+      <div class="cand-col">
+        <div class="cand-col-label">Career Highlights</div>
+        <div class="cand-row"><span class="label">Longest tenure</span><span class="value">7 years — single employer</span></div>
+        <div class="cand-row"><span class="label">Project types</span><span class="value">Naval & coast guard vessels</span></div>
+        <div class="cand-row"><span class="label">Team size</span><span class="value">Part of 12-person design team</span></div>
+        <div class="cand-row"><span class="label">Qualifications</span><span class="value">HND Electrical Engineering</span></div>
+        <div class="cand-row"><span class="label">Security clearance</span><span class="value">SC cleared — current</span></div>
+        <div class="cand-row"><span class="label">Motivation</span><span class="value">Seeking more varied programme</span></div>
+      </div>
+    </div>
+    <div class="why-good">
+      <div class="why-good-bar"></div>
+      <div>
+        <div class="why-good-label">Syntech Assessment</div>
+        <p class="why-good-text">11 years of electrical production design in defence and marine manufacturing on the Solent — this is precisely the background Griffon Marine's OPC role requires. Currently SC cleared, Hampshire-based and motivated by programme variety. <strong>Not visible on any job board. Available to interview within 2 weeks of approach. Full CV available immediately on engagement.</strong></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- PROFILE 2 — PRODUCTION DESIGNER -->
+  <div class="cand-card">
+    <div class="cand-header">
+      <div class="cand-meta">
+        <div class="cand-ref">SYN-GML-02 · Production Designer</div>
+        <div class="cand-title">Production Designer</div>
+        <div class="cand-subtitle">8 years · Aluminium Marine Vessel Design · South Coast · CATIA V5 / Rhino</div>
+      </div>
+      <div class="cand-badges">
+        <span class="badge passive">Passive — Not Looking</span>
+        <span class="badge ss">SuperSearch Sourced</span>
+      </div>
+    </div>
+    <div class="cand-body">
+      <div class="cand-col">
+        <div class="cand-col-label">Background</div>
+        <div class="cand-row"><span class="label">Experience</span><span class="value">8 years</span></div>
+        <div class="cand-row"><span class="label">Current employer</span><span class="value">Marine vessel fabricator</span></div>
+        <div class="cand-row"><span class="label">Sector</span><span class="value">Marine Manufacturing</span></div>
+        <div class="cand-row"><span class="label">Location</span><span class="value">South Coast — commutable</span></div>
+        <div class="cand-row"><span class="label">Notice period</span><span class="value">4 weeks</span></div>
+        <div class="cand-row"><span class="label">Right to work</span><span class="value green">UK — no restrictions</span></div>
+      </div>
+      <div class="cand-col">
+        <div class="cand-col-label">Technical Competencies</div>
+        <div class="skill-item"><span class="skill-name">Aluminium marine vessel production design</span><span class="skill-badge expert">Expert</span></div>
+        <div class="skill-item"><span class="skill-name">3D modelling & 2D production drawing</span><span class="skill-badge expert">Expert</span></div>
+        <div class="skill-item"><span class="skill-name">CATIA V5 · AutoCAD · Rhino 3D</span><span class="skill-badge expert">Expert</span></div>
+        <div class="skill-item"><span class="skill-name">Classification society drawing standards</span><span class="skill-badge confirmed">Confirmed</span></div>
+        <div class="skill-item"><span class="skill-name">Lean production documentation systems</span><span class="skill-badge confirmed">Confirmed</span></div>
+        <div class="skill-item"><span class="skill-name">ECR & engineering change management</span><span class="skill-badge good">Competent</span></div>
+      </div>
+      <div class="cand-col">
+        <div class="cand-col-label">Career Highlights</div>
+        <div class="cand-row"><span class="label">Vessel types</span><span class="value">Patrol & special operations craft</span></div>
+        <div class="cand-row"><span class="label">Project scale</span><span class="value">Multi-vessel programmes</span></div>
+        <div class="cand-row"><span class="label">Drawings produced</span><span class="value">GA, structural, outfitting packs</span></div>
+        <div class="cand-row"><span class="label">Qualifications</span><span class="value">BEng Marine Technology</span></div>
+        <div class="cand-row"><span class="label">Client exposure</span><span class="value">MoD supply chain</span></div>
+        <div class="cand-row"><span class="label">Motivation</span><span class="value">More technically challenging work</span></div>
+      </div>
+    </div>
+    <div class="why-good">
+      <div class="why-good-bar"></div>
+      <div>
+        <div class="why-good-label">Syntech Assessment</div>
+        <p class="why-good-text">8 years producing detailed production design documentation for aluminium marine vessels on the South Coast — including patrol and special operations craft for the MoD supply chain. BEng Marine Technology. Classification society drawing standards and lean production documentation experience directly relevant to Griffon Marine's vessel programme. <strong>Not on any job board. Available in 4 weeks. Full CV available on engagement.</strong></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- PROFILE 3 — PRODUCTION ENGINEER -->
+  <div class="cand-card">
+    <div class="cand-header">
+      <div class="cand-meta">
+        <div class="cand-ref">SYN-GML-03 · Production Engineer</div>
+        <div class="cand-title">Production Engineer</div>
+        <div class="cand-subtitle">9 years · Defence Manufacturing · Lean / NPI · BEng Mechanical Engineering · Hampshire</div>
+      </div>
+      <div class="cand-badges">
+        <span class="badge passive">Passive — Not Looking</span>
+        <span class="badge ss">SuperSearch Sourced</span>
+      </div>
+    </div>
+    <div class="cand-body">
+      <div class="cand-col">
+        <div class="cand-col-label">Background</div>
+        <div class="cand-row"><span class="label">Experience</span><span class="value">9 years</span></div>
+        <div class="cand-row"><span class="label">Current employer</span><span class="value">Defence systems manufacturer</span></div>
+        <div class="cand-row"><span class="label">Sector</span><span class="value">Defence Manufacturing</span></div>
+        <div class="cand-row"><span class="label">Location</span><span class="value">Hampshire — local to Portchester</span></div>
+        <div class="cand-row"><span class="label">Notice period</span><span class="value">1 month</span></div>
+        <div class="cand-row"><span class="label">Right to work</span><span class="value green">UK — no restrictions</span></div>
+      </div>
+      <div class="cand-col">
+        <div class="cand-col-label">Technical Competencies</div>
+        <div class="skill-item"><span class="skill-name">Production process engineering & improvement</span><span class="skill-badge expert">Expert</span></div>
+        <div class="skill-item"><span class="skill-name">Lean manufacturing & Kaizen in defence environment</span><span class="skill-badge expert">Expert</span></div>
+        <div class="skill-item"><span class="skill-name">NPI & production readiness planning</span><span class="skill-badge expert">Expert</span></div>
+        <div class="skill-item"><span class="skill-name">Works instructions & technical documentation</span><span class="skill-badge confirmed">Confirmed</span></div>
+        <div class="skill-item"><span class="skill-name">ISO 9001 / AS9100 quality management</span><span class="skill-badge confirmed">Confirmed</span></div>
+        <div class="skill-item"><span class="skill-name">ERP / MRP systems — SAP background</span><span class="skill-badge good">Competent</span></div>
+      </div>
+      <div class="cand-col">
+        <div class="cand-col-label">Career Highlights</div>
+        <div class="cand-row"><span class="label">Longest tenure</span><span class="value">6 years — single employer</span></div>
+        <div class="cand-row"><span class="label">Product complexity</span><span class="value">High — low volume / high mix</span></div>
+        <div class="cand-row"><span class="label">NPI projects led</span><span class="value">4 major product introductions</span></div>
+        <div class="cand-row"><span class="label">Qualifications</span><span class="value">BEng Mechanical Engineering</span></div>
+        <div class="cand-row"><span class="label">Security clearance</span><span class="value">SC cleared — current</span></div>
+        <div class="cand-row"><span class="label">Motivation</span><span class="value">Greater programme ownership</span></div>
+      </div>
+    </div>
+    <div class="why-good">
+      <div class="why-good-bar"></div>
+      <div>
+        <div class="why-good-label">Syntech Assessment</div>
+        <p class="why-good-text">9 years as a Production Engineer in Hampshire defence manufacturing — low volume, high complexity, lean environment. BEng Mechanical Engineering, SC cleared, NPI leadership experience. <strong>This is the exact combination Griffon Marine's OPC role demands. Hampshire-based, 1 month notice, not on any job board. Full CV available immediately.</strong></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- PROFILE 4 — PRODUCTION ENGINEERING DESIGN MANAGER -->
+  <div class="cand-card">
+    <div class="cand-header">
+      <div class="cand-meta">
+        <div class="cand-ref">SYN-GML-04 · Production Engineering Design Manager</div>
+        <div class="cand-title">Production Engineering Design Manager</div>
+        <div class="cand-subtitle">17 years · Marine & Defence · 8 direct reports · MEng · South Coast</div>
+      </div>
+      <div class="cand-badges">
+        <span class="badge passive">Passive — Not Looking</span>
+        <span class="badge ss">SuperSearch Sourced</span>
+      </div>
+    </div>
+    <div class="cand-body">
+      <div class="cand-col">
+        <div class="cand-col-label">Background</div>
+        <div class="cand-row"><span class="label">Experience</span><span class="value">17 years</span></div>
+        <div class="cand-row"><span class="label">Current role</span><span class="value">Engineering Design Manager</span></div>
+        <div class="cand-row"><span class="label">Current employer</span><span class="value">Marine OEM — South Coast</span></div>
+        <div class="cand-row"><span class="label">Team</span><span class="value">8 direct reports</span></div>
+        <div class="cand-row"><span class="label">Location</span><span class="value">South Coast — open to Portchester</span></div>
+        <div class="cand-row"><span class="label">Right to work</span><span class="value green">UK — no restrictions</span></div>
+      </div>
+      <div class="cand-col">
+        <div class="cand-col-label">Leadership & Technical Competencies</div>
+        <div class="skill-item"><span class="skill-name">Engineering design function leadership</span><span class="skill-badge expert">Expert</span></div>
+        <div class="skill-item"><span class="skill-name">Production data infrastructure & PLM systems</span><span class="skill-badge expert">Expert</span></div>
+        <div class="skill-item"><span class="skill-name">Team building & department development</span><span class="skill-badge expert">Expert</span></div>
+        <div class="skill-item"><span class="skill-name">Stakeholder management — board to shop floor</span><span class="skill-badge confirmed">Confirmed</span></div>
+        <div class="skill-item"><span class="skill-name">Programme governance & milestone reporting</span><span class="skill-badge confirmed">Confirmed</span></div>
+        <div class="skill-item"><span class="skill-name">Change management & continuous improvement</span><span class="skill-badge confirmed">Confirmed</span></div>
+      </div>
+      <div class="cand-col">
+        <div class="cand-col-label">Career Highlights</div>
+        <div class="cand-row"><span class="label">Dept built from scratch</span><span class="value">Yes — grew team from 3 to 8</span></div>
+        <div class="cand-row"><span class="label">PLM systems</span><span class="value">Implemented PDM/PLM at 2 employers</span></div>
+        <div class="cand-row"><span class="label">Client exposure</span><span class="value">Royal Navy & export customers</span></div>
+        <div class="cand-row"><span class="label">Qualifications</span><span class="value">MEng Naval Architecture</span></div>
+        <div class="cand-row"><span class="label">Security clearance</span><span class="value">DV cleared — current</span></div>
+        <div class="cand-row"><span class="label">Motivation</span><span class="value">New programme, greater autonomy</span></div>
+      </div>
+    </div>
+    <div class="why-good">
+      <div class="why-good-bar"></div>
+      <div>
+        <div class="why-good-label">Syntech Assessment</div>
+        <p class="why-good-text">17 years in marine and defence manufacturing. Currently managing an engineering design function of 8 at a South Coast marine OEM — Royal Navy and export programme exposure, MEng Naval Architecture, DV cleared. Has built a production design team from scratch twice. <strong>This is one of the most relevant profiles we have ever sourced for a brief of this type. Not visible anywhere in the active market. Requires a personal, informed approach — which is exactly what Syntech provides.</strong></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- PROFILE 5 — SCHEDULER -->
+  <div class="cand-card">
+    <div class="cand-header">
+      <div class="cand-meta">
+        <div class="cand-ref">SYN-GML-05 · Scheduler</div>
+        <div class="cand-title">Production Scheduler</div>
+        <div class="cand-subtitle">12 years · Multi-Vessel Programme Scheduling · Primavera P6 · Marine Manufacturing · Hampshire</div>
+      </div>
+      <div class="cand-badges">
+        <span class="badge available">Available — 4 Weeks Notice</span>
+        <span class="badge ss">SuperSearch Sourced</span>
+      </div>
+    </div>
+    <div class="cand-body">
+      <div class="cand-col">
+        <div class="cand-col-label">Background</div>
+        <div class="cand-row"><span class="label">Experience</span><span class="value">12 years</span></div>
+        <div class="cand-row"><span class="label">Current role</span><span class="value">Senior Scheduler</span></div>
+        <div class="cand-row"><span class="label">Current employer</span><span class="value">Marine manufacturer — Hampshire</span></div>
+        <div class="cand-row"><span class="label">Location</span><span class="value">Hampshire — local to Portchester</span></div>
+        <div class="cand-row"><span class="label">Notice period</span><span class="value green">4 weeks — available promptly</span></div>
+        <div class="cand-row"><span class="label">Right to work</span><span class="value green">UK — no restrictions</span></div>
+      </div>
+      <div class="cand-col">
+        <div class="cand-col-label">Technical Competencies</div>
+        <div class="skill-item"><span class="skill-name">Multi-vessel production scheduling</span><span class="skill-badge expert">Expert</span></div>
+        <div class="skill-item"><span class="skill-name">Resource & capacity planning</span><span class="skill-badge expert">Expert</span></div>
+        <div class="skill-item"><span class="skill-name">Primavera P6 & MS Project</span><span class="skill-badge expert">Expert</span></div>
+        <div class="skill-item"><span class="skill-name">ERP scheduling & materials co-ordination</span><span class="skill-badge confirmed">Confirmed</span></div>
+        <div class="skill-item"><span class="skill-name">Long-lead material management</span><span class="skill-badge confirmed">Confirmed</span></div>
+        <div class="skill-item"><span class="skill-name">Customer milestone & delivery reporting</span><span class="skill-badge confirmed">Confirmed</span></div>
+      </div>
+      <div class="cand-col">
+        <div class="cand-col-label">Career Highlights</div>
+        <div class="cand-row"><span class="label">Concurrent vessels scheduled</span><span class="value">Up to 6 simultaneously</span></div>
+        <div class="cand-row"><span class="label">Programme length</span><span class="value">18-month+ build cycles</span></div>
+        <div class="cand-row"><span class="label">Customer types</span><span class="value">MoD & export coast guard</span></div>
+        <div class="cand-row"><span class="label">Qualifications</span><span class="value">APM PMQ · Primavera certified</span></div>
+        <div class="cand-row"><span class="label">On-time delivery</span><span class="value">Consistently above 90%</span></div>
+        <div class="cand-row"><span class="label">Motivation</span><span class="value">Role with greater programme scope</span></div>
+      </div>
+    </div>
+    <div class="why-good">
+      <div class="why-good-bar"></div>
+      <div>
+        <div class="why-good-label">Syntech Assessment</div>
+        <p class="why-good-text">12 years scheduling multi-vessel programmes in Hampshire marine manufacturing — up to 6 vessels simultaneously with 18-month+ build cycles for MoD and export coast guard clients. APM PMQ, Primavera P6 certified. Hampshire-based and local to Portchester. <strong>Available in 4 weeks. This candidate could start contributing to Griffon Marine's programme immediately. Full CV available now.</strong></p>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<hr class="rule">
+
+<!-- SUPERSEARCH -->
+<div class="sw">
+  <div class="sh"><h2>SuperSearch — How We Find What Others Miss</h2></div>
+  <div class="ss-block">
+    <div class="ss-logo">SuperSearch · Syntech's Proprietary Sourcing Engine</div>
+    <div class="ss-headline">Every candidate above<br>was found <em>before</em> they were looking.</div>
+    <p class="ss-body">SuperSearch searches across <strong>over one billion profiles</strong> and Syntech's own candidate database simultaneously. It uses vector search — understanding career context and trajectory, not just keywords. A Production Engineer who has spent their career in low-volume defence manufacturing in Hampshire but doesn't use the word "OPC" in their profile still surfaces. A Senior Scheduler with multi-vessel marine programme experience from three roles back still gets found.</p>
+    <div class="ss-stats">
+      <div class="ss-stat"><div class="ss-stat-n">1<em>B</em>+</div><div class="ss-stat-l"><strong>Profiles searched</strong>UK, Europe and global — simultaneously on every brief</div></div>
+      <div class="ss-stat"><div class="ss-stat-n">3<em>in5</em></div><div class="ss-stat-l"><strong>Candidates are passive</strong>Not on job boards. Not applying anywhere.</div></div>
+      <div class="ss-stat"><div class="ss-stat-n">20<em>+</em></div><div class="ss-stat-l"><strong>Years in the sector</strong>Ultra Electronics. Martin Baker. GKN. 20 years embedded in defence engineering.</div></div>
+    </div>
+  </div>
+</div>
+
+<hr class="rule">
+
+<!-- WHY SYNTECH -->
+<div class="sw">
+  <div class="sh"><h2>Why Syntech for This Brief</h2></div>
+  <div class="syntech-grid">
+    <div class="syntech-cell">
+      <div class="syntech-icon">🎯</div>
+      <div class="syntech-title">Embedded in defence for 20 years</div>
+      <div class="syntech-body">Syntech has placed into Ultra Electronics, Martin Baker Aircraft, GKN Aerospace, Avon Protection and across the wider UK defence and aerospace supply chain for over two decades. We understand the candidate profiles, the sector standards and the cultural fit that these environments demand.<br><br><strong>We are not a generalist agency learning Griffon Marine's sector. We are already in it.</strong></div>
+      <span class="syntech-highlight">Ultra Electronics · Martin Baker · GKN</span>
+    </div>
+    <div class="syntech-cell">
+      <div class="syntech-icon">🔍</div>
+      <div class="syntech-title">SuperSearch — the passive market, unlocked</div>
+      <div class="syntech-body">The candidates Griffon Marine need are not on job boards. 3 in 5 of the profiles Syntech sources are passive — in work, performing well, and invisible to every other agency running the same keyword searches on the same databases.<br><br><strong>SuperSearch gives Griffon Marine access to a talent pool their current recruitment process cannot reach.</strong> That is not a marketing claim. The five profiles in this document were sourced that way.</div>
+      <span class="syntech-highlight">1B+ profiles · Vector search · Passive first</span>
+    </div>
+    <div class="syntech-cell">
+      <div class="syntech-icon">🤝</div>
+      <div class="syntech-title">Contingent. Guaranteed. Personal.</div>
+      <div class="syntech-body">Completely contingent — no placement, no fee. And every Syntech placement comes with a <strong>guaranteed replacement</strong> if the candidate doesn't work out within the agreed period. Steve Brauner manages every brief personally from brief call to first day — no junior consultants, no handoffs, no surprises.<br><br>One brief. One point of contact. Done properly.</div>
+      <span class="syntech-highlight">Guaranteed replacement · No upfront cost</span>
+    </div>
+  </div>
+</div>
+
+<div class="sw">
+  <div class="sh"><h2></h2></div>
+  <div class="promise-strip">
+    <div class="promise-item">
+      <div class="promise-icon">⚡</div>
+      <div class="promise-title">Speed</div>
+      <div class="promise-body">Syntech's average time-to-shortlist on engineering roles is <strong>under 5 working days</strong>. SuperSearch identifies passive candidates faster than any job board process — because it doesn't wait for them to apply.</div>
+    </div>
+    <div class="promise-item">
+      <div class="promise-icon">🛡️</div>
+      <div class="promise-title">Sector depth</div>
+      <div class="promise-body">We screen every candidate against the specific technical and cultural requirements of defence manufacturing — not just the job description. Griffon Marine will only see candidates who can actually do the job.</div>
+    </div>
+    <div class="promise-item">
+      <div class="promise-icon">🔄</div>
+      <div class="promise-title">Guaranteed replacement</div>
+      <div class="promise-body">Every placement is backed by a <strong>free replacement guarantee</strong>. If it doesn't work out within the agreed period, Syntech resurfaces the search at no additional cost. Zero risk to Griffon Marine.</div>
+    </div>
+  </div>
+</div>
+
+<div class="sw" style="padding-bottom:0">
+  <div class="tags-row">
+    <span class="tag">#GriffonMarine</span><span class="tag">#DefenceRecruitment</span><span class="tag">#MarineEngineering</span><span class="tag">#ProductionDesign</span><span class="tag">#OPCDepartment</span><span class="tag">#SuperSearch</span><span class="tag">#UltraElectronics</span><span class="tag">#MartinBaker</span><span class="tag">#GKN</span><span class="tag">#SyntechRecruitment</span><span class="tag">#Portchester</span>
+  </div>
+</div>
+
+<footer>
+  <div class="foot-l"><strong>Syntech Recruitment</strong> &nbsp;·&nbsp; stephen@syntechrecruitment.co.uk &nbsp;·&nbsp; 01276 405 870 &nbsp;·&nbsp; syntechrecruitment.co.uk</div>
+  <div class="foot-r">Syntech<em>.</em></div>
+</footer>
+</body>
+</html>
